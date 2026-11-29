@@ -1,0 +1,15 @@
+# ASI microdata is confidential: never commit data, logs or outputs.
+data/
+output/
+*.dta
+*.csv
+*.xlsx
+*.xls
+*.log
+*.smcl
+*.txt
+!requirements.txt
+.DS_Store
+# Notes in the copy of Ananya's india_labor folders (only .md and .do get in:
+# data files are still ignored by the rules above).
+!india_labor/data/
