@@ -210,9 +210,8 @@ save `pairs_long'
 *      Pass 3, splits: if round b has more codes than round a (new districts),
 *        the new codes left over are split off from the old code they are
 *        closest to (most linked plants if 3+, else most similar industry).
-*    A pair is only matched if neither code is taken yet. This stops two new
-*    codes from claiming the same small old code, which is what goes wrong when
-*    each new code simply takes its closest old code.
+*    A pair is only matched if neither code is taken yet, so two new codes
+*    cannot both claim the same small old code.
 *-------------------------------------------------------------------------------
 bysort pair code_b: egen links_b = total(links)
 generate share_of_b = links / links_b if links_ok & links_b > 0

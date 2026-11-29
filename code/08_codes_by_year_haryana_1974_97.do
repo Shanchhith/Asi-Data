@@ -141,8 +141,7 @@ twoway
 #d cr
 
 graph export "$fig/codes_by_year_haryana_1974_97.pdf", replace
-* PNG copy, requested so the chart can be placed inside the summary PDF of
-* step 09 (putpdf takes images, not PDFs).
+* PNG copy for the PDF report of step 09 (putpdf takes images, not PDFs).
 graph export "$fig/codes_by_year_haryana_1974_97.png", replace width(2800)
 
 log close bycode

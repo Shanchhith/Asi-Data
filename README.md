@@ -21,8 +21,6 @@ What each ASI district code means, for Haryana first, using only ASI data (no ce
 - **To run it:** run `india_labor/code/KLS_00_preamble.do` from `~/Dropbox/india_labor`, then the do-file. It uses only his paths.
 - `india_labor/data/asi/district_codes/SUMMARY_district_codes_haryana.md`: a short summary of the work so far.
 
-This repo was first published as `ASI-checkup` (github.com/Shanchhith/ASI-checkup). New work goes here.
-
 ## How to run
 
 1. Open Stata (version 18).
@@ -53,6 +51,7 @@ The preamble is the only file that sets paths. A new user adds their own block t
 | File | Rounds | Where |
 |---|---|---|
 | `ida_U.dta`, the team's cleaned ASI plant file | 1974-86 | `~/Dropbox/india_labor/ida_effects/data/` |
+| `asi_clean.dta`, the team's cleaned ASI data (step 11) | 1974-86 | `~/Dropbox/india_labor/data/asi/clean/` |
 | raw ASI files `as84fbm1.TXT` ... `as94fbm1.TXT` | 1984-85 to 1994-95 | `~/Dropbox/ASI DATA/asi_1992_1997/data/raw data/asi_raw_data/summary_record/` |
 | dictionaries `in8485.dic` ... `in9495.dic` | 1984-85 to 1994-95 | `~/Dropbox/ASI DATA/asi_1992_1997/data/raw data/dictionaries/` |
 | `asi_93_97.dta` | 1993-97 | `~/Dropbox/ASI DATA/asi_1992_1997/data/` |

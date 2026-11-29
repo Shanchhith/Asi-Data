@@ -60,8 +60,8 @@ foreach y of global raw_rounds_8494 {
     append using `round_`y''
 }
 
-* Haryana returns per round. 1984-89 must match the earlier extract (10,556);
-* 1990-94 add 1,601 + 1,651 + 1,733 + 1,949 + 2,047.
+* Haryana returns per round: 10,556 in 1984-89, and 1,601 + 1,651 + 1,733 +
+* 1,949 + 2,047 in 1990-94 (19,537 in all).
 tabulate round_start
 assert _N == 19537
 
