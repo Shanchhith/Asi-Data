@@ -24,7 +24,7 @@
 *   data/asi/documentation/doc_*.
 * How to run: run KLS_00_preamble.do first, then this file.
 * Saves:
-*   $asi_district_codes/factories_by_code_haryana_1974_86.xlsx
+*   $data/asi/district_codes/factories_by_code_haryana_1974_86.xlsx
 *===============================================================================*
 
 *-------------------------------------------------------------------------------
@@ -74,6 +74,6 @@ foreach v of varlist factories* {
 }
 list, noobs clean
 #d ;
-export excel using "$asi_district_codes/factories_by_code_haryana_1974_86.xlsx",
+export excel using "$data/asi/district_codes/factories_by_code_haryana_1974_86.xlsx",
     sheet("Haryana") firstrow(varlabels) replace;
 #d cr

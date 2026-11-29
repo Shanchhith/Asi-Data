@@ -26,7 +26,7 @@ What each ASI district code means, for Haryana first, using only ASI data (no ce
 | Folder | What | Runs with |
 |---|---|---|
 | `code/` | All the Haryana district-code work, steps 01-11 | this repo's `code/00_preamble.do` |
-| `india_labor/code/` | `KLS_13`, the weighted factory table. A copy of the file in the team's Dropbox folder `india_labor/code/`, kept identical to it | the team's `KLS_00_preamble.do` |
+| `india_labor/code/` | `KLS_13`, the weighted factory table. A copy of the file in the team's Dropbox folder `india_labor/code/` and in the `ida` repo (`code/asi_district_codes/`), kept identical | the team's `KLS_00_preamble.do` |
 
 `code/11` and `KLS_13` make the same table: one runs inside this repo, the other inside `india_labor`.
 
