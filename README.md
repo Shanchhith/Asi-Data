@@ -21,30 +21,41 @@ What each ASI district code means, for Haryana first, using only ASI data (no ce
 - **To run it:** run `india_labor/code/KLS_00_preamble.do` from `~/Dropbox/india_labor`, then the do-file. It uses only his paths.
 - `india_labor/data/asi/district_codes/SUMMARY_district_codes_haryana.md`: a short summary of the work so far.
 
-## How to run
+## Two code folders
 
-1. Open Stata (version 18).
-2. Run the preamble: `do "/Users/shanchhithsinghnayak/Dropbox/Indian District hb/ASI checkup/code/00_preamble.do"`.
-3. In the same session, run all steps with `do "$code/00_master.do"`.
-4. To look at the data: open `code/03_look_at_haryana_by_round.do` in the Do-file Editor, select one block (one round) and run only that block.
+| Folder | What | Runs with |
+|---|---|---|
+| `code/` | All the Haryana district-code work, steps 01-11 | this repo's `code/00_preamble.do` |
+| `india_labor/code/` | `KLS_13`, the weighted factory table. A copy of the file in the team's Dropbox folder `india_labor/code/`, kept identical to it | the team's `KLS_00_preamble.do` |
 
-The preamble is the only file that sets paths. A new user adds their own block there.
+`code/11` and `KLS_13` make the same table: one runs inside this repo, the other inside `india_labor`.
 
-### Where the data is
+## How to replicate
 
-- **Raw ASI data is not in this repo.** The code reads it straight from the shared Dropbox folders listed under "Inputs" below. Nothing is copied, and those folders are never written to.
-- **The Haryana extracts are made by the code.** They go to `data/` and `output/` inside your own copy of this repo, and git ignores both.
+### Only the weighted factory table (quickest)
 
-### First run on a new computer
+1. In Stata, run `KLS_00_preamble.do` from your `india_labor/code` folder.
+2. Then run `KLS_13_asi_factories_by_district_haryana.do`, which is in the same folder.
+3. It writes `india_labor/data/asi/district_codes/factories_by_code_haryana_1974_86.xlsx`.
 
-1. **Clone the repo anywhere.**
-2. **Add your block in `code/00_preamble.do`:** copy the existing `if "`c(username)'" == ...` block and set two paths:
+The preamble needs `confirmdir` and `grstyle` (`ssc install confirmdir`, `ssc install grstyle`).
+
+### Everything (steps 01-11)
+
+1. **Clone this repo** anywhere.
+2. **Add your block** in `code/00_preamble.do`: copy the existing `if "`c(username)'" == ...` block, put in your username, and set three paths:
    - `root`: where you cloned this repo;
-   - `dropbox`: your Dropbox folder, the one that holds `india_labor` and `ASI DATA`.
-3. **Make sure the input files are downloaded.** Dropbox may keep them online-only; open each input file once, or mark the folders "Available offline".
-4. **Create the saved datasets once.** Each step checks its dataset against the last saved copy (`cf`) before replacing it. On the very first run there is no saved copy, so that check stops with an error.
-   - For each step, run it without the `cf` line and save once.
-   - After that, run normally with `00_master.do`.
+   - `india_labor`: your `india_labor` Dropbox folder (e.g. `~/Dropbox/Research/india_labor`);
+   - `asi_data`: your `ASI DATA` Dropbox folder.
+3. **Download the inputs.** Dropbox may keep the input files listed below online-only. Mark those folders "Available offline".
+4. **Save the datasets once.** Each step checks a saved dataset against the last saved copy (`cf`) before replacing it. On a new computer there is no saved copy yet, so for each step:
+   - run it once with its `cf` line commented out;
+   - then put the line back.
+5. **Run.** Run `code/00_preamble.do`, then `do "$code/00_master.do"` in the same session.
+   - Outputs go to `data/` and `output/` inside your copy of the repo. Git ignores both, so no ASI microdata is ever pushed.
+   - The shared folders are only read, never written to.
+
+`code/03_look_at_haryana_by_round.do` is not run by the master. It opens one year at a time to look at the data by hand: run it block by block.
 
 ## Inputs (all read-only, never changed)
 

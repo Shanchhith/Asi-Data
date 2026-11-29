@@ -9,8 +9,9 @@
 * Inputs: none.
 * Key steps:
 *   1. Reset the session and fix the Stata version.
-*   2. Detect the user and set the project root and the shared data folder.
-*   3. Define all other path globals from those two roots.
+*   2. Detect the user and set three roots: this repo, the shared folder
+*      india_labor and the shared folder ASI DATA.
+*   3. Define all other path globals from those roots.
 *   4. Create the data and output folders if they do not exist yet.
 * Saves: nothing.
 * Run this file once at the start of every Stata session, then run the
@@ -25,9 +26,12 @@ version 18
 * 1. Roots. Add a block for each new user; any other user stops with an error
 *    so no code ever runs against a wrong path.
 *-------------------------------------------------------------------------------
+*    root: this repo; india_labor and asi_data: the two shared Dropbox
+*    folders (read-only).
 if "`c(username)'" == "shanchhithsinghnayak" {
-    global root    "/Users/shanchhithsinghnayak/Dropbox/Indian District hb/ASI checkup"
-    global dropbox "/Users/shanchhithsinghnayak/Dropbox"
+    global root        "/Users/shanchhithsinghnayak/Dropbox/Indian District hb/ASI checkup"
+    global india_labor "/Users/shanchhithsinghnayak/Dropbox/india_labor"
+    global asi_data    "/Users/shanchhithsinghnayak/Dropbox/ASI DATA"
 }
 else {
     display as error "Unknown user `c(username)': add your roots to code/00_preamble.do"
@@ -52,11 +56,11 @@ global out      "$root/output"
 global tab      "$root/output/tab"
 global logs     "$root/output/logs"
 global fig      "$root/output/fig"
-global raw_ida  "$dropbox/india_labor/ida_effects/data"
-global raw_asi_clean "$dropbox/india_labor/data/asi/clean"
-global raw_sum  "$dropbox/ASI DATA/asi_1992_1997/data/raw data/asi_raw_data/summary_record"
-global raw_dic  "$dropbox/ASI DATA/asi_1992_1997/data/raw data/dictionaries"
-global raw_9397 "$dropbox/ASI DATA/asi_1992_1997/data"
+global raw_ida  "$india_labor/ida_effects/data"
+global raw_asi_clean "$india_labor/data/asi/clean"
+global raw_sum  "$asi_data/asi_1992_1997/data/raw data/asi_raw_data/summary_record"
+global raw_dic  "$asi_data/asi_1992_1997/data/raw data/dictionaries"
+global raw_9397 "$asi_data/asi_1992_1997/data"
 
 *-------------------------------------------------------------------------------
 * 3. Create the project's own data and output folders when missing.
